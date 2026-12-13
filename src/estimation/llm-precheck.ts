@@ -12,14 +12,18 @@ export async function llmClassify(
     const client = new Anthropic()
     const message = await client.messages.create({
       model,
-      max_tokens: 10,
+      max_tokens: 16,
+      // Haiku 5.5 thinks by default; a one-word label doesn't need it.
+      thinking: { type: 'disabled' },
       messages: [{
         role: 'user',
         content: `Classify this coding task complexity: low | medium | heavy | critical\nTask: "${prompt}"\nRepo: ${repoFileCount} files\nReply with exactly one word.`
       }]
     })
 
-    const text = (message.content[0] as { type: 'text'; text: string }).text.trim().toLowerCase() as Complexity
+    const block = message.content.find((b) => b.type === 'text')
+    if (!block || block.type !== 'text') return null
+    const text = block.text.trim().toLowerCase() as Complexity
     return VALID_COMPLEXITIES.has(text) ? text : null
   } catch {
     return null

@@ -3,7 +3,7 @@ import { renderStatusBar, StatusBarState } from '../../src/ui/statusbar.js'
 
 describe('renderStatusBar', () => {
   const base: StatusBarState = {
-    model: 'claude-opus-4',
+    model: 'claude-opus-5-5',
     estimatedCost: 0.38,
     complexity: 'heavy',
     mode: 'api',
@@ -15,7 +15,7 @@ describe('renderStatusBar', () => {
 
   it('renders API mode with dollar amounts', () => {
     const result = renderStatusBar(base)
-    expect(result).toContain('claude-opus-4')
+    expect(result).toContain('claude-opus-5-5')
     expect(result).toContain('$0.12')
     expect(result).toContain('$0.50')
   })

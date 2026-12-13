@@ -20,7 +20,7 @@ describe('db', () => {
     const db = initDb(dbPath)
     const id = insertTask(db, {
       created_at: Date.now(), repo: 'github.com/test/repo', prompt_hash: 'abc123',
-      prompt_text: 'fix the auth bug', model: 'claude-opus-4-20250514',
+      prompt_text: 'fix the auth bug', model: 'claude-opus-5-5',
       complexity: 'low', est_layer: 1, est_cost: 0.02,
       actual_tokens_in: 500, actual_tokens_out: 200, actual_cost: 0.018,
       window_pct_start: null, window_pct_end: null, model_switched: 0, exit_code: 0,

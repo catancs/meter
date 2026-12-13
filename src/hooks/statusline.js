@@ -20,9 +20,9 @@ const SESSION_FILE = path.join(CACHE_DIR, 'session-costs.json');
 
 // Pricing per million tokens (output, which dominates cost)
 const MODEL_COST_RATIO = {
-  'opus': { output: 75 },
-  'sonnet': { output: 15 },
-  'haiku': { output: 1.25 },
+  'opus': { output: 20 },
+  'sonnet': { output: 10 },
+  'haiku': { output: 0.50 },
 };
 
 /**
@@ -45,8 +45,8 @@ function getModelNudge(complexity, currentModel, lastCost) {
   if (complexity === 'heavy' || complexity === 'critical') return null;
 
   if (isOpus && (complexity === 'low' || complexity === 'medium')) {
-    // Opus → Sonnet: output cost ratio is 75/15 = 5x
-    const sonnetCost = lastCost / 5;
+    // Opus → Sonnet: output cost ratio is 20/10 = 2x
+    const sonnetCost = lastCost / 2;
     const savings = lastCost - sonnetCost;
     if (savings >= 0.01) {
       return `sonnet: ~$${sonnetCost.toFixed(2)} (save $${savings.toFixed(2)})`;
@@ -54,8 +54,8 @@ function getModelNudge(complexity, currentModel, lastCost) {
   }
 
   if (isSonnet && complexity === 'low') {
-    // Sonnet → Haiku: output cost ratio is 15/1.25 = 12x
-    const haikuCost = lastCost / 12;
+    // Sonnet → Haiku: output cost ratio is 10/0.50 = 20x
+    const haikuCost = lastCost / 20;
     const savings = lastCost - haikuCost;
     if (savings >= 0.01) {
       return `haiku: ~$${haikuCost.toFixed(2)} (save $${savings.toFixed(2)})`;

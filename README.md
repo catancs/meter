@@ -110,7 +110,7 @@ meter config                      # View current config as JSON
 When a budget threshold is hit, press `s` to switch to a cheaper model:
 
 ```
-claude-opus-4  →  claude-sonnet-4  →  claude-haiku-4
+claude-opus-5-5  →  claude-sonnet-5-5  →  claude-haiku-5-5
 ```
 
 meter warns you that conversation context will reset, and gives you 5 seconds to cancel before proceeding.

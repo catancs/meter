@@ -17,8 +17,8 @@ export const DEFAULT_CONFIG_VALUES = {
   window_threshold_pct: 80,
   poll_interval_seconds: 60,
   min_confidence_to_skip_llm: 0.85,
-  claude_chain: ['claude-opus-4-20250514', 'claude-sonnet-4-20250514', 'claude-haiku-4-20250307'],
-  llm_precheck_model: 'claude-haiku-4-20250307',
+  claude_chain: ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5'],
+  llm_precheck_model: 'claude-haiku-5-5',
 }
 
 export const CLAUDE_USAGE_API = 'https://claude.ai/api/organizations'

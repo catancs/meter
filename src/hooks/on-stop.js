@@ -16,12 +16,13 @@ const CACHE_DIR = path.join(METER_DIR, 'cache');
 const SESSION_FILE = path.join(CACHE_DIR, 'session-costs.json');
 const CONFIG_FILE = path.join(METER_DIR, 'config.json');
 
-// Default pricing (per million tokens)
+// Default pricing (USD per million tokens, list prices as of 2026-12)
 const PRICING = {
-  'claude-opus-4-20250514': { input: 15, output: 75 },
-  'claude-sonnet-4-20250514': { input: 3, output: 15 },
-  'claude-haiku-4-20250307': { input: 0.25, output: 1.25 },
-  'default': { input: 15, output: 75 },
+  'claude-fable-5-2': { input: 8, output: 40 },
+  'claude-opus-5-5': { input: 4, output: 20 },
+  'claude-sonnet-5-5': { input: 2, output: 10 },
+  'claude-haiku-5-5': { input: 0.10, output: 0.50 },
+  'default': { input: 4, output: 20 },
 };
 
 try {

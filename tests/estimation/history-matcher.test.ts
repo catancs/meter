@@ -22,7 +22,7 @@ describe('matchHistory', () => {
     const db = initDb(dbPath)
     const base = {
       created_at: Date.now(), repo: 'repo-abc', prompt_hash: 'h1',
-      model: 'claude-opus-4-20250514', complexity: 'low' as const,
+      model: 'claude-opus-5-5', complexity: 'low' as const,
       est_layer: 1 as const, est_cost: 0.02,
       actual_tokens_in: 400, actual_tokens_out: 150,
       window_pct_start: null, window_pct_end: null,
